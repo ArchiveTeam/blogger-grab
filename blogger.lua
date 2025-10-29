@@ -201,6 +201,8 @@ allowed = function(url, parenturl)
     or string.match(url, "[%?&]showComment=")
     or string.match(url, "[%?&]widgetType=BlogArchive")
     or string.match(url, "[%?&]m%%3D1[%?&]m%%3D1")
+    or string.match(url, "^https?://accounts%.google%.com/SignOutOptions%?")
+    or string.match(url, "^https?://accounts%.google%.com/AccountChooser%?")
     or string.match(url, "%?en%-[a-z][a-z]$")
     or string.match(url, "/search/label/.+searchsearchsearch$")
     or string.match(url, "/search/label/.*%?")
@@ -215,6 +217,9 @@ allowed = function(url, parenturl)
     or string.match(url, "^https?://[^/]*blogger%.com/share%-post%.g%?")
     or string.match(url, "^https?://[^/]*blogger%.com/post%-edit%.g%?")
     or string.match(url, "^https?://[^/]*blogger%.com/navbar%.g%?")
+    or string.match(url, "^https?://[^/]*blogger%.com/comment/fullpage/post/")
+    or string.match(url, "^https?://[^/]*blogger%.com/email%-post/")
+    or string.match(url, "^https?://[^/]*blogger%.com/email%-blog/")
     or string.match(url, "^https?://[^/]*blogger%.com/dyn%-css/authorization%.css%?")
     or (
       string.match(url, "^https?://[^/]*blogger%.com/feeds/[0-9]+/posts")
@@ -254,7 +259,7 @@ allowed = function(url, parenturl)
     return false
   end
 
-  if string.match(url, "^https?://accounts%.google%.com/ServiceLogin%?passive=true&continue=") then
+  if string.match(url, "^https?://accounts%.google%.com/ServiceLogin.*[%?&;]*continue=") then
     return true
   end
 
@@ -664,7 +669,7 @@ wget.callbacks.write_to_warc = function(url, http_stat)
   end
   if http_stat["statcode"] == 302
     and not string.match(url["url"], "^https?://[^/]*blogger%.com/[^%.]+%.g%?")
-    and not string.match(url["url"], "^https?://accounts%.google%.com/ServiceLogin%?passive=true&continue=") then
+    and not string.match(url["url"], "^https?://accounts%.google%.com/ServiceLogin.*[%?&;]*continue=") then
     retry_url = true
     return false
   end
